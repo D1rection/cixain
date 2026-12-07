@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 30
-- **Last Active**: 2026-10-09
+- **Total Sessions**: 31
+- **Last Active**: 2026-12-08
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~1016 | Active |
+| `journal-1.md` | ~1049 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 31 | 2026-12-08 | 本地多套壁纸切换 | `428ee25` | `main` |
 | 30 | 2026-10-09 | 修复 TOC 标题 HTML 实体显示 | `ae30281` | `main` |
 | 29 | 2026-10-07 | 数学说明保留公式字体并自然换行 | `385ee2a` | `main` |
 | 28 | 2026-10-05 | 修复 Fragment 返回首页文章列表为空 | `c2e4d90b635b310ac81694e36d150cdf0151df19` | `main` |

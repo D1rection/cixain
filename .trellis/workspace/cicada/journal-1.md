@@ -1014,3 +1014,36 @@ updated 改为 frontmatter 来源（Obsidian update-time-on-edit 插件写入）
 ### Next Steps
 
 - None - task complete
+
+
+## Session 31: 本地多套壁纸切换
+
+**Date**: 2026-12-08
+**Task**: 本地多套壁纸切换
+**Branch**: `main`
+
+### Summary
+
+实现本地多套壁纸配置、纯 CSS origin 极简学术套系、手风琴缩略图选择器与移动端底部悬浮弹窗
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `428ee25` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
