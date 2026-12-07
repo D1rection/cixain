@@ -171,6 +171,167 @@
   display: none;
 }
 
+.bgControl {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bgPopover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 256px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 6px 0;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  box-shadow: 2px 2px 0 var(--color-border);
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+}
+
+.bgPackList {
+  display: flex;
+  flex-direction: column;
+}
+
+.bgPackGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.bgPackItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  line-height: 1;
+  font-family: var(--font-code);
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bgPackItem:hover {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+.bgPackIndicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.bgPackLabel {
+  flex: 1;
+  line-height: 1;
+}
+
+.bgPackProgress {
+  margin-left: auto;
+  font-size: 0.72rem;
+  line-height: 1;
+  color: var(--color-muted);
+}
+
+.bgPackActive {
+  color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+}
+
+.bgThumbGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px 12px 8px;
+}
+
+.bgThumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  opacity: 0.78;
+  cursor: pointer;
+}
+
+.bgThumb:hover {
+  opacity: 0.95;
+}
+
+.bgThumbMobile {
+  aspect-ratio: 2 / 3;
+}
+
+.bgThumbActive,
+.bgThumbActive:hover {
+  border: 2px solid var(--color-accent);
+  opacity: 1;
+}
+
+.bgThumbImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.bgCssPreview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-bg);
+}
+
+.bgCssLabel {
+  font-size: 0.68rem;
+  line-height: 1;
+  font-family: var(--font-code);
+  color: var(--color-muted);
+}
+
+.bgThumbActive .bgCssLabel {
+  color: var(--color-accent);
+}
+
+.bgCssSolid {
+  background-image: none;
+}
+
+.bgCssDots {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-text) 28%, transparent) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.bgCssGrid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-text) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-text) 18%, transparent) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.mobileBgPortal {
+  display: none;
+}
+
 /* ── 汉堡按钮（手机端） ── */
 .hamburger {
   display: none;
@@ -221,8 +382,75 @@
     display: block;
   }
 
+  .bgControl,
   .bgBtn {
     display: none;
+  }
+
+  .mobileBgPortal {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  }
+
+  .mobileBgPortalVisible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+  }
+
+  .mobileBgPopover {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(calc(100vw - 32px), 280px);
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    padding: 6px 0;
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    box-shadow: 2px 2px 0 var(--color-border);
+  }
+
+  .mobileBgFab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--color-card-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    box-shadow: 2px 2px 0 var(--color-border);
+    font-size: 0.8rem;
+    line-height: 1;
+    font-family: var(--font-code);
+    cursor: pointer;
+  }
+
+  .mobileBgArrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobileBgPortal {
+      transition: none;
+    }
   }
 
   .ghLink {

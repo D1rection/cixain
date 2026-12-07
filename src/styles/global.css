@@ -35,6 +35,10 @@
 
   /* 引用块旁注板背景：亮色微暗叠层（与暗色同策略，纸张纹理透出，对比靠暗度而非纯色） */
   --quote-bg: rgba(0, 0, 0, 0.04);
+
+  /* Origin 学术底纹色：低对比度克制纹理，确保不干扰正文阅读 */
+  --origin-dot-color: rgba(44, 40, 34, 0.14);
+  --origin-grid-color: rgba(44, 40, 34, 0.07);
 }
 
 /* ── 暗色主题：CRT 终端 ── */
@@ -50,6 +54,10 @@
 
   /* 引用块旁注板背景：CRT 近黑底上微亮浮起（rgba 叠层，兼容任意壁纸） */
   --quote-bg: rgba(255, 255, 255, 0.05);
+
+  /* Origin 学术底纹色 */
+  --origin-dot-color: rgba(197, 204, 195, 0.12);
+  --origin-grid-color: rgba(63, 185, 80, 0.075);
 }
 
 /* ── Reset ── */
@@ -80,16 +88,44 @@ body::before {
   background-image: var(--bg-image, none);
   background-size: cover;
   background-position: center;
+  image-rendering: pixelated;
 }
 
-/* 移动端固定壁纸（不受切换按钮影响） */
 @media (max-width: 768px) {
   body::before {
-    background-image: url(https://cdn.jsdelivr.net/gh/D1rection/img@main/images/bg-mb.png);
+    background-image: var(--bg-image-mb, var(--bg-image, none));
   }
   :root {
     --heading-scroll-margin: 60px;
   }
+}
+
+/* ── Origin 纯 CSS 学术底纹模式 ── */
+[data-bg-mode='css'] body::after {
+  /* 纹理自身已做低透明度克制处理，撤除 92% 遮罩以免纹理被完全吞没 */
+  opacity: 0;
+}
+
+[data-bg-mode='css'] body::before {
+  image-rendering: auto;
+}
+
+[data-bg-mode='css'][data-bg-pattern='solid'] body::before {
+  background-image: none;
+}
+
+[data-bg-mode='css'][data-bg-pattern='dots'] body::before {
+  background-image: radial-gradient(var(--origin-dot-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0;
+}
+
+[data-bg-mode='css'][data-bg-pattern='grid'] body::before {
+  background-image:
+    linear-gradient(to right, var(--origin-grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--origin-grid-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0;
 }
 
 /* Navbar stays outside the single main scroll area at every viewport width. */

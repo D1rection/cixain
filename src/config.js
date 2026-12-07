@@ -1,8 +1,17 @@
 /** 每页文章数 */
 export const PAGE_SIZE = 10
 
-/** 背景图片数量（public/bg-0.png ~ bg-N.png） */
-export const BG_COUNT = 3
+/** 默认壁纸套系 ID */
+export const DEFAULT_BG_PACK = 'kisaki'
+
+/**
+ * 本地壁纸套系配置（type: 'image' 对应 public/bg/<id>/，'css' 为纯 CSS 底纹）。
+ * 新增套系只需追加一项，首屏脚本由 vite.config.js 自动注入同步。
+ */
+export const BG_PACKS = [
+  { id: 'kisaki', label: 'Kisaki', type: 'image', count: 3, mobile: 'bg-mb.png' },
+  { id: 'origin', label: 'Origin', type: 'css', count: 3, variants: ['solid', 'dots', 'grid'] },
+]
 
 /** 站点配置 */
 export const SITE = {

@@ -105,7 +105,7 @@ useEffect(() => {
 - **移动端文章索引**：`/browse/` 是分类、系列、标签的统一入口，面向用户的页面名称为「文章索引」；聚合统计必须与 `Sidebar` 共享确定性数据源，不在 `NavBar` 内嵌完整标签云。
 - **文章索引视觉基线**：`Browse` 必须以 `Archive` 为同类页面基准，沿用 680px 内容宽度、页面四周留白、小号像素标题、细分隔线、4px 小圆角和轻量 hover 底色。分类、系列、标签应使用无卡片的紧凑文字目录；外部设计参考只能补充排版方法，不得引入与归档页脱节的大号展示标题、满宽贴边布局、卡片或胶囊标签。移动端链接保持至少 44px 可点击高度。
 - **品牌打字机**：`TEXTS` 循环打字/删除（`Cicada's blog` ↔ `cixain`），宽度动态变化不影响右段贴边。SSG 与客户端初始状态必须同时渲染完整的第一段文案，首屏停留后再从删除阶段进入循环；不要用空字符串作为初始值，否则弱网或主线程繁忙时首帧只剩光标。递归动画每次只保留一个当前 timer，并在 effect cleanup 中清理。
-- **背景切换**：`handleBgToggle` 用 fixed overlay 遮罩 + 预加载图片后切换 `--bg-image`，避免新背景闪现。
+- **背景切换**：壁纸配置以 `src/config.js`（`DEFAULT_BG_PACK`、`BG_PACKS`，支持 `type: 'image' | 'css'`）为唯一数据源，经 `vite.config.js` 注入 `index.html` 首屏内联脚本，同步设置 `--bg-image` / `--bg-image-mb` 或 `data-bg-mode="css"` + `data-bg-pattern`。`NavBar` 通过 `src/utils/wallpaper.js` 读写状态；单套时点击直接切图，多套时桌面端展开不透明手风琴缩略图面板（`256px`，仅当前套系展开 3 列缩略图/CSS 预览，点击外部/`Esc`/切路由关闭）、移动端汉堡菜单保持干净 6 列单行并通过 `createPortal` 在视口底部居中显示悬浮按钮，点击在按钮正上方展开同一套手风琴列表；`transitionWallpaper` 每次新切换前与卸载时清理旧 overlay 与定时器，预加载后淡出避免闪烁（纯 CSS 套系立即切换）。
 - **图片预览**：预览覆盖层不写入浏览器 history；预览状态必须绑定打开时的路由，路由变化时立即卸载覆盖层，避免移动端后退后遮罩残留。
 - **滚动收起**：离开顶部后导航整体上滑并让出高度，回到顶部再下滑展开；与右下角回到顶部按钮共用 `useScrolledFromTop`（>8px 收起 / ≤2px 展开，8/2 是滞回区间）。收起用 `margin-top: calc(-1 * var(--nav-h))`。**`.nav` 不能用 `position: sticky`**——sticky 会把负 margin 顶回原位，导航压住正文而不是滑走（`11-09-navbar-collapse`）。`--nav-h`（53px，≤480px 49px）必须与 `.inner` 高度 + 1px 边框同步；汉堡菜单展开期间不收起，收起时加 `inert`，否则 Tab 聚焦视口外链接会让 `overflow: hidden` 的 `#root` 被浏览器滚动、整页下移。
 
